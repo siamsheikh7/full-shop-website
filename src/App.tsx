@@ -8,11 +8,11 @@ function App() {
 
   return (
     <>
-    <Header/>
+  
     <Container>
-      <p></p>
+     <p>Hello, World!</p>
     </Container>
-    <Footer/>
+   
     </>
   )
 }

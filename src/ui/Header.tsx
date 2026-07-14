@@ -46,8 +46,9 @@ const Header = () => {
           <p className="flex items-center gap-1">Select Category <FaChevronDown/></p>
           {
             bottomNavigation.map((item) => (
-              <a key={item.link} href={item.link} className="uppercase  hidden md:inline-flex text-sm font-semibold text-white/90 hover:text-white duration-200 relative overflow-hidden group:">
+              <a key={item.link} href={item.link} className="uppercase  hidden md:inline-flex text-sm font-semibold text-white/80 hover:text-white duration-200 relative overflow-hidden group:">
                 {item.title}
+                <span className="inline-flex w-full h-[1px] bg-white absolute bottom-0 left-0 transform -translate-x-[105%] group-hover:translate-x-0 duration-200"></span>
               </a>
             ))
           }

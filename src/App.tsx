@@ -10,7 +10,7 @@ function App() {
     <>
     <Header/>
     <Container>
-      <p>e-commerce</p>
+      <p></p>
     </Container>
     <Footer/>
     </>

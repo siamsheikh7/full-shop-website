@@ -3,7 +3,7 @@ import logo from '../assets/logo.webp';
 import {IoClose, IoSearchOutline} from 'react-icons/io5';
 import { FiShoppingBag, FiStar, FiUser } from 'react-icons/fi';
 import Container from './Container';
-import { FaChevronCircleDown, FaChevronDown } from 'react-icons/fa';
+import {  FaChevronDown } from 'react-icons/fa';
 
 const bottomNavigation = [
   {title: 'Home', link: '/'},

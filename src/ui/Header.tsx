@@ -4,6 +4,7 @@ import {IoClose, IoSearchOutline} from 'react-icons/io5';
 import { FiShoppingBag, FiStar, FiUser } from 'react-icons/fi';
 import Container from './Container';
 import {  FaChevronDown } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
 const bottomNavigation = [
   {title: 'Home', link: '/'},
@@ -18,8 +19,11 @@ const Header = () => {
   const [searchText, setSearchText] = React.useState('');
   return (
     <div className='w-full bg-white'>
+    
       <div className="max-w-6xl mx-auto h-20 flex items-center justify-between px-4 lg:px-0">
-        <img src={logo} alt="logo" className="w-44"/>
+       <Link to={"/"} className="flex items-center gap-2">
+          <img src={logo} alt="logo" className="w-44"/>
+       </Link>
         {/* Search bar */}
         <div className="hidden md:inline-flex max-w-3xl w-full relative">
           <input onChange={(e)=>setSearchText(e.target.value)} value={searchText} type="text" className='w-full flex-1 rounded-full text-gray-900 text-lg placeholder:text-base placeholder:tracking-wide shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 placeholder:font-normal focus:ring-1 focus:ring-darkText sm:text-sm px-4 py-2' placeholder='Search products...'/>
@@ -28,15 +32,17 @@ const Header = () => {
         </div>
         {/*Menu items */}
         <div className="flex items-center gap-x-6 text-2xl">
+          <Link to={"/profile"} className="relative block ">
           <FiUser className="hover:text-sky-400 duration-200 cursor-pointer"/> 
-          <div  className="relative block ">
+          </Link>
+          <Link to={'/favorite'}  className="relative block ">
             <FiStar className='hover:text-sky-400 duration-200 cursor-pointer'/>
             <span className='absolute -top-2 -right-2 w-5 h-5 rounded-full bg-sky-400 text-white text-xs flex items-center justify-center'>0</span>
-          </div>
-          <div  className="relative block ">
+          </Link>
+          <Link to={'/cart'}  className="relative block ">
             <FiShoppingBag className='hover:text-sky-400 duration-200 cursor-pointer'/>
             <span className='absolute -top-2 -right-2 w-5 h-5 rounded-full bg-sky-400 text-white text-xs flex items-center justify-center'>0</span>
-          </div>
+          </Link>
         </div>
 
       </div>
@@ -46,10 +52,10 @@ const Header = () => {
           <p className="flex items-center gap-1">Select Category <FaChevronDown/></p>
           {
             bottomNavigation.map((item) => (
-              <a key={item.link} href={item.link} className="uppercase  hidden md:inline-flex text-sm font-semibold text-white/80 hover:text-white duration-200 relative overflow-hidden group:">
+              <Link key={item.link} to={item.link} className="uppercase  hidden md:inline-flex text-sm font-semibold text-white/80 hover:text-white duration-200 relative overflow-hidden group:">
                 {item.title}
                 <span className="inline-flex w-full h-[1px] bg-white absolute bottom-0 left-0 transform -translate-x-[105%] group-hover:translate-x-0 duration-200"></span>
-              </a>
+              </Link>
             ))
           }
         </Container>
